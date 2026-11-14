@@ -1,0 +1,378 @@
+/* ========================================
+   North Star Bakery
+   Touchstone 3 - Visual Design
+   and Responsive Layout
+   ======================================== */
+
+/* Color palette and typography */
+:root {
+  --cream: #fff8ee;
+  --espresso: #38271f;
+  --terracotta: #a44f36;
+  --white: #ffffff;
+
+  --heading-font: Georgia, "Times New Roman", serif;
+  --body-font: Arial, Helvetica, sans-serif;
+}
+
+/* Basic page styling */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: var(--espresso);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-top: 0;
+  max-width: 70ch;
+}
+
+/* Links */
+a {
+  color: var(--terracotta);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Header */
+header {
+  background-color: var(--espresso);
+  color: var(--white);
+  padding: 24px 16px;
+  text-align: center;
+}
+
+header h1,
+header h2,
+header p {
+  color: var(--white);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+header img {
+  max-width: 180px;
+  height: auto;
+}
+
+/* Navigation - mobile first */
+nav {
+  margin-top: 16px;
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  color: var(--white);
+  font-weight: bold;
+  padding: 10px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: var(--terracotta);
+  color: var(--white);
+}
+
+/* Main content */
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+main > section {
+  margin-bottom: 40px;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+/* Images and media */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 24px 0;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Reusable content cards */
+.card,
+.product-card {
+  background-color: var(--white);
+  border: 1px solid var(--espresso);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card img,
+.product-card img {
+  border-radius: 6px;
+}
+
+/* Flexible content layouts */
+.card-container,
+.product-grid,
+.products-grid,
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Buttons */
+button,
+.button,
+input[type="submit"] {
+  display: inline-block;
+  background-color: var(--terracotta);
+  color: var(--white);
+  border: 2px solid var(--terracotta);
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover,
+input[type="submit"]:hover {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--white);
+}
+
+/* Forms */
+form {
+  max-width: 650px;
+  background-color: var(--white);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--espresso);
+}
+
+fieldset {
+  border: 1px solid var(--espresso);
+  border-radius: 5px;
+  padding: 16px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--espresso);
+  border-radius: 4px;
+  background-color: var(--white);
+  color: var(--espresso);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 8px;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+/* Footer */
+footer {
+  background-color: var(--espresso);
+  color: var(--white);
+  text-align: center;
+  padding: 24px 16px;
+}
+
+footer p {
+  margin: 0 auto;
+}
+
+footer a {
+  color: var(--white);
+}
+
+/* ========================================
+   Tablet layout - 600px and above
+   ======================================== */
+@media (min-width: 600px) {
+
+  header {
+    padding: 32px 24px;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  main {
+    padding: 40px 24px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .card-container,
+  .product-grid,
+  .products-grid,
+  .flex-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .card,
+  .product-card {
+    flex: 1 1 240px;
+  }
+}
+
+/* ========================================
+   Desktop layout - 900px and above
+   ======================================== */
+@media (min-width: 900px) {
+
+  header {
+    padding: 40px 32px;
+  }
+
+  main {
+    padding: 48px 32px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  nav ul {
+    gap: 20px;
+  }
+
+  .card,
+  .product-card {
+    flex: 1 1 280px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
