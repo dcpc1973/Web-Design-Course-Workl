@@ -10,6 +10,7 @@
 
   <title>Contact | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -34,7 +35,7 @@
           <a href="about.html">About the Bakery</a>
         </li>
         <li>
-          <a href="contact.html">
+          <a href="contact.html" aria-current="page">
             Contact and Preorders
           </a>
         </li>
@@ -65,7 +66,22 @@
         Inquiry and Preorder Request
       </h2>
 
-      <form action="#" method="post">
+      <p>
+        Please complete all required fields
+        before submitting your request.
+      </p>
+
+      <noscript>
+        <p>
+          JavaScript is required to validate
+          this demonstration form.
+          Please enable JavaScript before submitting.
+        </p>
+      </noscript>
+
+      <form id="contact-form"
+            action="#"
+            method="post">
 
         <fieldset>
           <legend>Your Contact Information</legend>
@@ -81,7 +97,12 @@
               name="full-name"
               autocomplete="name"
               minlength="2"
+              aria-describedby="full-name-error"
               required>
+
+            <span id="full-name-error"
+                  class="field-error"
+                  aria-live="polite"></span>
           </p>
 
           <p>
@@ -94,7 +115,12 @@
               id="email"
               name="email"
               autocomplete="email"
+              aria-describedby="email-error"
               required>
+
+            <span id="email-error"
+                  class="field-error"
+                  aria-live="polite"></span>
           </p>
 
         </fieldset>
@@ -110,6 +136,7 @@
             <select
               id="request-type"
               name="request-type"
+              aria-describedby="request-type-error"
               required>
 
               <option value="">
@@ -129,6 +156,10 @@
               </option>
 
             </select>
+
+            <span id="request-type-error"
+                  class="field-error"
+                  aria-live="polite"></span>
           </p>
 
           <p>
@@ -151,8 +182,19 @@
               id="item-details"
               name="item-details"
               rows="5"
+              minlength="10"
+              aria-describedby="item-details-help item-details-error"
               required
               placeholder="Tell us which bakery items you are interested in, quantities, or custom cake details."></textarea>
+
+            <small id="item-details-help">
+              Please provide at least 10 characters
+              describing your request.
+            </small>
+
+            <span id="item-details-error"
+                  class="field-error"
+                  aria-live="polite"></span>
           </p>
 
           <p>
@@ -178,6 +220,14 @@
             Clear Form
           </button>
         </p>
+
+        <!-- JavaScript validation feedback -->
+
+        <div id="form-status"
+             class="form-status"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true"></div>
 
       </form>
 
