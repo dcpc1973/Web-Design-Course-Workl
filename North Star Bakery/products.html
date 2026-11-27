@@ -10,6 +10,7 @@
 
   <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -25,7 +26,7 @@
     <nav aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
+        <li><a href="products.html" aria-current="page">Products</a></li>
         <li><a href="about.html">About the Bakery</a></li>
         <li><a href="contact.html">
           Contact and Preorders
@@ -51,7 +52,94 @@
       They are not actual bakery quotations.
     </p>
 
-    <section aria-labelledby="breads">
+    <!-- Product category preference -->
+
+    <section class="product-preferences"
+             aria-labelledby="preferences-heading">
+
+      <h2 id="preferences-heading">
+        Explore Our Bakery Menu
+      </h2>
+
+      <p>
+        Choose your preferred bakery category
+        to browse the products that interest you.
+        Your selection will be remembered on
+        this browser.
+      </p>
+
+      <label for="category-preference">
+        Preferred Bakery Category
+      </label>
+
+      <select id="category-preference"
+              name="category-preference">
+        <option value="all">All Products</option>
+        <option value="breads">Artisan Breads</option>
+        <option value="pastries">Fresh Pastries</option>
+        <option value="cakes">
+          Cakes and Special Orders
+        </option>
+      </select>
+
+    </section>
+
+    <!-- Customer favorites -->
+
+    <section class="favorites-panel"
+             aria-labelledby="favorites-heading">
+
+      <h2 id="favorites-heading">
+        My Bakery Favorites
+      </h2>
+
+      <p>
+        Save your favorite bakery products
+        to help plan your next visit or preorder.
+        Your favorites will be remembered on
+        this browser.
+      </p>
+
+      <div aria-live="polite" aria-atomic="true">
+
+        <p id="favorites-count">
+          0 saved favorite(s)
+        </p>
+
+        <ul id="favorites-list">
+          <li>
+            You have not selected any favorites yet.
+          </li>
+        </ul>
+
+      </div>
+
+      <button type="button"
+              id="clear-favorites">
+        Clear Favorites
+      </button>
+
+      <p>
+        <a href="contact.html">
+          Contact us about a preorder
+        </a>
+      </p>
+
+    </section>
+
+    <noscript>
+      <p>
+        Please enable JavaScript to use the
+        bakery favorites and category features.
+        You can still browse our full menu below.
+      </p>
+    </noscript>
+
+    <!-- Artisan breads -->
+
+    <section aria-labelledby="breads"
+             data-category="breads">
+
       <h2 id="breads">Artisan Breads</h2>
 
       <p>
@@ -78,15 +166,58 @@
       </figure>
 
       <h3>Bread Menu</h3>
-      <ul>
-        <li>Classic Sourdough Loaf - $8.50</li>
-        <li>French Baguette - $5.00</li>
-        <li>Whole Wheat Loaf - $7.50</li>
-        <li>Signature Artisan Loaf - $10.00</li>
+
+      <ul class="product-list">
+
+        <li>
+          <span>Classic Sourdough Loaf - $8.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="sourdough"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>French Baguette - $5.00</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="baguette"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Whole Wheat Loaf - $7.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="wheat"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Signature Artisan Loaf - $10.00</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="signature"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
       </ul>
+
     </section>
 
-    <section aria-labelledby="pastries">
+    <!-- Fresh pastries -->
+
+    <section aria-labelledby="pastries"
+             data-category="pastries">
+
       <h2 id="pastries">Fresh Pastries</h2>
 
       <p>
@@ -96,16 +227,68 @@
       </p>
 
       <h3>Pastry Menu</h3>
-      <ul>
-        <li>Butter Croissant - $4.50</li>
-        <li>Chocolate Croissant - $5.25</li>
-        <li>Blueberry Muffin - $4.25</li>
-        <li>Cinnamon Roll - $5.50</li>
-        <li>Chocolate Chip Cookie - $3.50</li>
+
+      <ul class="product-list">
+
+        <li>
+          <span>Butter Croissant - $4.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="butter-croissant"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Chocolate Croissant - $5.25</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="chocolate-croissant"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Blueberry Muffin - $4.25</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="muffin"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Cinnamon Roll - $5.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="cinnamon-roll"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Chocolate Chip Cookie - $3.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="cookie"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
       </ul>
+
     </section>
 
-    <section aria-labelledby="cakes">
+    <!-- Cakes and special orders -->
+
+    <section aria-labelledby="cakes"
+             data-category="cakes">
+
       <h2 id="cakes">Cakes and Special Orders</h2>
 
       <p>
@@ -115,12 +298,59 @@
       </p>
 
       <h3>Cake Menu</h3>
-      <ul>
-        <li>Specialty Cupcake - $5.75</li>
-        <li>Slice of Chocolate Cake - $7.50</li>
-        <li>Six-Inch Celebration Cake - $35.00</li>
-        <li>Eight-Inch Specialty Cake - $48.00</li>
-        <li>Custom Celebration Cake - From $60.00</li>
+
+      <ul class="product-list">
+
+        <li>
+          <span>Specialty Cupcake - $5.75</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="cupcake"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Slice of Chocolate Cake - $7.50</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="chocolate-cake"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Six-Inch Celebration Cake - $35.00</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="celebration-cake"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Eight-Inch Specialty Cake - $48.00</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="specialty-cake"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
+        <li>
+          <span>Custom Celebration Cake - From $60.00</span>
+          <button type="button"
+                  class="favorite-btn"
+                  data-product="custom-cake"
+                  aria-pressed="false">
+            Add to Favorites
+          </button>
+        </li>
+
       </ul>
 
       <p>
@@ -133,6 +363,7 @@
           Ask about a custom cake or preorder
         </a>
       </p>
+
     </section>
 
   </main>
