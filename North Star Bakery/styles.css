@@ -1,7 +1,7 @@
 /* ========================================
    North Star Bakery
    Touchstone 3 - Visual Design
-   and Responsive Layout
+   Touchstone 4 - JavaScript Interactivity
    ======================================== */
 
 /* Color palette and typography */
@@ -120,6 +120,11 @@ nav a {
 }
 
 nav a:hover {
+  background-color: var(--terracotta);
+  color: var(--white);
+}
+
+nav a[aria-current="page"] {
   background-color: var(--terracotta);
   color: var(--white);
 }
@@ -244,6 +249,7 @@ textarea {
 input[type="text"],
 input[type="email"],
 input[type="tel"],
+input[type="date"],
 select,
 textarea {
   display: block;
@@ -277,6 +283,11 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+header a:focus-visible,
+footer a:focus-visible {
+  outline-color: var(--white);
+}
+
 /* Footer */
 footer {
   background-color: var(--espresso);
@@ -290,6 +301,173 @@ footer p {
 }
 
 footer a {
+  color: var(--white);
+}
+
+/* ========================================
+   Touchstone 4 - Interactive Features
+   ======================================== */
+
+/* Product category preferences */
+.product-preferences {
+  background-color: var(--white);
+  border: 1px solid var(--espresso);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+#category-preference {
+  max-width: 400px;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* Hide categories not selected by the user */
+[hidden] {
+  display: none !important;
+}
+
+/* Bakery favorites panel */
+.favorites-panel {
+  background-color: var(--white);
+  border: 2px solid var(--terracotta);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+#favorites-count {
+  color: var(--espresso);
+  font-weight: bold;
+}
+
+#favorites-list {
+  padding-left: 24px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+#favorites-list li {
+  margin-bottom: 8px;
+}
+
+#clear-favorites {
+  background-color: var(--white);
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+  margin-bottom: 16px;
+}
+
+#clear-favorites:hover {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--white);
+}
+
+/* Interactive product menus */
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.product-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: var(--white);
+  border: 1px solid var(--espresso);
+  border-radius: 6px;
+}
+
+.product-list li span {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.favorite-btn {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+
+/* Selected favorite button */
+.favorite-btn.is-favorite {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--white);
+}
+
+.favorite-btn.is-favorite:hover {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--white);
+}
+
+/* Contact form validation */
+.field-error {
+  display: block;
+  color: var(--terracotta);
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+#contact-form .invalid-field {
+  border: 2px solid var(--terracotta);
+  background-color: var(--cream);
+}
+
+#item-details-help {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+/* Form submission feedback */
+.form-status {
+  color: var(--terracotta);
+  font-weight: bold;
+  border-left: 4px solid var(--terracotta);
+  background-color: var(--cream);
+  border-radius: 4px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+/* Successful validation message */
+.form-status.success-message {
+  color: var(--espresso);
+  border: 1px solid var(--espresso);
+  border-left: 4px solid var(--espresso);
+  background-color: var(--cream);
+}
+
+/* Contact form buttons */
+#contact-form button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+#contact-form button[type="reset"] {
+  background-color: var(--white);
+  color: var(--espresso);
+  border-color: var(--espresso);
+}
+
+#contact-form button[type="reset"]:hover {
+  background-color: var(--espresso);
   color: var(--white);
 }
 
@@ -330,6 +508,27 @@ footer a {
   .product-card {
     flex: 1 1 240px;
   }
+
+  .product-list li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-list li span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .favorite-btn {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .product-preferences,
+  .favorites-panel {
+    padding: 24px;
+  }
 }
 
 /* ========================================
@@ -360,6 +559,15 @@ footer a {
   .card,
   .product-card {
     flex: 1 1 280px;
+  }
+
+  .product-preferences,
+  .favorites-panel {
+    padding: 28px;
+  }
+
+  .product-list li {
+    padding: 18px 20px;
   }
 }
 
