@@ -584,3 +584,25 @@ footer a {
     transition: none !important;
   }
 }
+
+/* Touchstone 5 - Responsive refinements following instructor feedback */
+header img { width: 110px; max-width: 100%; }
+nav a { min-height: 44px; }
+main, section, form, fieldset { min-width: 0; overflow-wrap: anywhere; }
+input, select, textarea { min-width: 0; }
+@media (max-width: 599px) {
+  header { padding: 12px 12px; }
+  nav { margin-top: 8px; }
+  nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; align-items: stretch; }
+  nav a { display: flex; align-items: center; justify-content: center; padding: 8px 4px; font-size: 0.9rem; line-height: 1.3; }
+  main { padding: 24px 16px; }
+  form, .product-preferences, .favorites-panel { padding: 14px; }
+  fieldset { padding: 10px; }
+  #contact-form button { width: 100%; margin-right: 0; min-height: 44px; }
+}
+@media (min-width: 600px) {
+  header img { width: 150px; }
+}
+@media (min-width: 900px) {
+  header img { width: 180px; }
+}
