@@ -606,3 +606,37 @@ input, select, textarea { min-width: 0; }
 @media (min-width: 900px) {
   header img { width: 180px; }
 }
+/* Touchstone 5 - Interactive Feature Refinements */
+
+.remove-saved-favorite {
+  background-color: var(--espresso);
+  color: var(--white);
+  border: 1px solid var(--espresso);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 6px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+#category-status {
+  color: var(--espresso);
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+#clear-favorites:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--white);
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+@media (max-width: 480px) {
+  .remove-saved-favorite {
+    display: block;
+    margin: 8px 0 12px;
+  }
+}
