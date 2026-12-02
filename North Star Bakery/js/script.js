@@ -390,3 +390,4 @@ function initializeContactForm() {
 document.addEventListener("DOMContentLoaded", () => {
   initializeProducts();
   initializeContactForm();
+});
