@@ -1,5 +1,5 @@
 // North Star Bakery
-// Touchstone 4: Interactivity and Client-Side Data
+// Touchstone 5: Refined Interactivity and Client-Side Data
 
 "use strict";
 
@@ -118,7 +118,10 @@ function updateFavorites() {
 
   favoritesList.textContent = "";
   favoritesCount.textContent =
-    favorites.length + " saved favorite(s)";
+    favorites.length + (favorites.length === 1 ? " saved favorite" : " saved favorites");
+
+  const clearButton = document.getElementById("clear-favorites");
+  if (clearButton) clearButton.disabled = favorites.length === 0;
 
   if (favorites.length === 0) {
     const message = document.createElement("li");
@@ -130,7 +133,19 @@ function updateFavorites() {
 
       if (product) {
         const listItem = document.createElement("li");
-        listItem.textContent = product.name;
+        listItem.textContent = product.name + " ";
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-saved-favorite";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", "Remove favorite: " + product.name);
+        removeButton.addEventListener("click", () => {
+          toggleFavorite(id);
+          const next = favoritesList.querySelector("button") ||
+            document.getElementById("category-preference");
+          if (next) next.focus();
+        });
+        listItem.appendChild(removeButton);
         favoritesList.appendChild(listItem);
       }
     });
@@ -171,6 +186,18 @@ function updateCategory() {
 
   if (categorySelect) {
     categorySelect.value = preferredCategory;
+    let status = document.getElementById("category-status");
+    if (!status) {
+      status = document.createElement("p");
+      status.id = "category-status";
+      status.setAttribute("role", "status");
+      categorySelect.insertAdjacentElement("afterend", status);
+    }
+    const category = bakeryCategories.find(item => item.id === preferredCategory);
+    const count = bakeryProducts.filter(item =>
+      preferredCategory === "all" || item.category === preferredCategory
+    ).length;
+    status.textContent = "Showing " + count + " products — " + category.name + ".";
   }
 }
 
@@ -208,6 +235,7 @@ function initializeProducts() {
       favorites = [];
       savePreferences();
       updateFavorites();
+      if (categorySelect) categorySelect.focus();
     });
   }
 
@@ -362,4 +390,3 @@ function initializeContactForm() {
 document.addEventListener("DOMContentLoaded", () => {
   initializeProducts();
   initializeContactForm();
-});
